@@ -18,6 +18,7 @@ export default function buildPages({ site, orgs, neighbors, big, products, poult
   const o = site.owner;
   const st = orgs.station;
   const av = orgs.aravet;
+  const avPhoto = (lazy, maxw = '') => `<figure style="margin:0 0 1.2rem"><img src="/img/aravet-zoomagazin.jpg" width="800" height="450" ${lazy ? 'loading="lazy" ' : ''}decoding="async" alt="Зоомагазин АраВет в Месягутово: вывеска и вход, Коммунистическая улица, 8" style="display:block;max-width:100%;height:auto;border-radius:8px${maxw ? ';width:' + maxw : ''}"><figcaption class="small">Зоомагазин АраВет в Месягутово</figcaption></figure>`;
   const verified = fmtDate(site.verified);
   const P = [];
 
@@ -267,6 +268,7 @@ ${opBlock}
 </article>
 <article class="callcard ref">
   <h2><a href="${av.url}">${esc(av.name)}</a></h2>
+  ${avPhoto(true, '420px')}
   <p>${esc(av.address)}</p>
   <p class="big">${phoneLink(av.phone, 'call_aravet')}</p>
   <p class="small">График уточняйте по телефону.</p>
@@ -315,11 +317,12 @@ ${notice(UNOFFICIAL, 'warn')}
 
   P.push({
     url: av.url, kind: 'org', crumbs: [['Организации', '/organizacii/']], section: 'Организации и услуги',
-    title: 'Ветаптека АраВет в Месягутово: адрес, телефон',
-    description: 'Ветеринарная аптека АраВет: Коммунистическая ул., 8, Месягутово, телефон +7 961 363-00-03. Справочная информация.',
-    h1: 'Ветеринарная аптека АраВет в Месягутово',
-    answer: `Ветеринарная аптека АраВет находится в Месягутово на Коммунистической улице, 8. Телефон: ${esc(av.phone)}. Это справочная информация: сайт «Зоо-Месягутово» не принадлежит аптеке, график и наличие товаров уточняйте по телефону.`,
+    title: 'Зоомагазин и ветаптека АраВет в Месягутово: адрес, телефон',
+    description: 'Зоомагазин и ветеринарная аптека АраВет: Коммунистическая ул., 8, Месягутово, телефон +7 917 463-00-03. Справочная информация.',
+    h1: 'Зоомагазин и ветеринарная аптека АраВет в Месягутово',
+    answer: `Зоомагазин и ветеринарная аптека АраВет находятся в Месягутово на Коммунистической улице, 8. Телефон: ${esc(av.phone)}. Это справочная информация: сайт «Зоо-Месягутово» не принадлежит магазину и аптеке, график и наличие товаров уточняйте по телефону.`,
     body: `
+${avPhoto(false)}
 ${passport([
   ['Название', esc(av.name)],
   ['Адрес', esc(av.address)],
@@ -335,7 +338,8 @@ ${notice(UNOFFICIAL, 'warn')}
 `,
     about: {
       '@type': 'Store',
-      name: 'Ветеринарная аптека АраВет',
+      name: 'Зоомагазин и ветеринарная аптека АраВет',
+      image: 'https://zoo-rus.ru/img/aravet-zoomagazin.jpg',
       telephone: tel(av.phone),
       address: { '@type': 'PostalAddress', streetAddress: 'Коммунистическая ул., 8', addressLocality: 'с. Месягутово', addressRegion: 'Республика Башкортостан', addressCountry: 'RU' },
     },
